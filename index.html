@@ -5,8 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>screensaver</title>
     <style>
+        *{
+            border: 0;
+            margin: 0;
+            padding: 0;
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
        html, body {
             background: #000;
+            height: 100vh;
         }
         .outer_m{
           height: 100vh;
@@ -17,10 +26,24 @@
     </style>
 </head>
 <body>
-    <marquee behavior="alternate" direction="up" scrollamount="20" height="100vh" class="outer_m">
+    <marquee behavior="alternate" direction="up" scrollamount="20" height="100vh" class="outer_m" >
         <marquee behavior="alternate" direction="right" scrollamount="20">
-            <img src="https://picsum.photos/200" alt="random image">
+            <img src="https://picsum.photos/200" alt="random image" id="scroll_image">
         </marquee>
     </marquee>
+
+ <script>
+    function change_image(){
+        const image = document.getElementById("scroll_image")
+        console.log(image)
+        setTimeout(()=>{
+            console.log('change image')
+            image.src = image.src.replace(/\?.*$/, "") + "?t=" + Date.now();
+            change_image()
+        }, 4000)
+
+    }
+    change_image()
+</script>
 </body>
 </html> 
